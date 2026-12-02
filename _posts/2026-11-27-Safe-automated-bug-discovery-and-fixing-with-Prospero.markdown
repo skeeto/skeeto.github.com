@@ -39,16 +39,15 @@ pull, but you can.
 
 Prospero creates a container running a headless harness, precompiled for
 Linux for this very purpose. **Only [Professional Edition][] comes with
-these headless engines — 40% off Black Friday Sale through December 2nd**.
-So *the harness itself is constrained to the container*. The GUI connects
-by pipe to this harness and presents it as a normal, local session. It
-relays AI chat completions for the container, which is how it operates
-without a network. If you grant permission when asked, it also relays
-`web_search` and `web_fetch` requests. So this no-network agent has
-narrow, restricted internet access in case that's useful, such as to
-search information or download a dependency. Close the GUI and the
-container harness continues independently until it needs the relay, where
-it pauses and waits.
+these headless engines.** So *the harness itself is constrained to the
+container*. The GUI connects by pipe to this harness and presents it as a
+normal, local session. It relays AI chat completions for the container,
+which is how it operates without a network. If you grant permission when
+asked, it also relays `web_search` and `web_fetch` requests. So this
+no-network agent has narrow, restricted internet access in case that's
+useful, such as to search information or download a dependency. Close the
+GUI and the container harness continues independently until it needs the
+relay, where it pauses and waits.
 
 If the agent needs more from you, and you used a mounted workspace, then
 you can move or copy the file to that directory on the host and the agent
