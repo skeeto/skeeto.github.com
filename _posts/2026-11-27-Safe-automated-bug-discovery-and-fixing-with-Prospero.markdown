@@ -1,7 +1,7 @@
 ---
 title: Safe, automated bug discovery and fixing with Prospero
 date: 2026-11-27T03:00:00Z
-tags: [c, cpp]
+tags: [c, cpp, prospero, ai]
 uuid: b46c3a39-cd7b-892a-8874-ac2710d5d7e0
 ---
 

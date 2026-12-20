@@ -1,7 +1,7 @@
 ---
 title: 'Prospero: a new coding harness for a more civilized age'
 date: 2026-10-31T03:38:07Z
-tags: [ai]
+tags: [ai, prospero]
 uuid: 6d69f504-f96a-8e26-8a48-b4aa367ee034
 ---
 
