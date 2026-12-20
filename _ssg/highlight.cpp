@@ -225,6 +225,7 @@ enum {
     LEX_CLASSES   = 1<<22,  // a name declared after a tdef is a type
     LEX_METHODS   = 1<<23,  // with FUNCDEF: at any brace depth
     LEX_OUTPUTS   = 1<<24,  // "function out = name(": def after the "="
+    LEX_MOONBIT   = 1<<25,  // #| $| line strings, #attributes, fn[T] T::name
 };
 
 struct HlLang {
@@ -373,6 +374,29 @@ static void lexgeneric(Hl *x, HlLang *l)
                 ((flags & LEX_VIM) && c=='"' && first)) {
             hltoken(x, HL_COMMENT, hleol(s, i));
             continue;
+        }
+
+        if ((flags & LEX_MOONBIT) && (c=='#' || c=='$') && hlat(s, i+1)=='|') {
+            hltoken(x, HL_STRING, hleol(s, i));  // multiline string line
+            value = 1;
+            prev  = 0;
+            continue;
+        }
+        if ((flags & LEX_MOONBIT) && c=='#' && hlidstart(hlat(s, i+1))) {
+            hltoken(x, HL_PREPROC, hlidend(s, i+1));  // #attribute
+            continue;
+        }
+        if ((flags & LEX_MOONBIT) && c=='[' && want==HL_FUNC) {
+            // fn[T : Show] name: the name follows the type parameters
+            i32 n = 0;
+            for (iz j = i; j<s.len && s.data[j]!='\n'; j++) {
+                n += s.data[j]=='[';
+                n -= s.data[j]==']';
+                if (!n) {
+                    defat = hlblank(s, j+1);
+                    break;
+                }
+            }
         }
 
         if ((flags & LEX_CPP) && c=='#' && first) {
@@ -528,6 +552,9 @@ static void lexgeneric(Hl *x, HlLang *l)
                 } else if (hlword(l->tdefs, word, fold)) {
                     next = HL_TYPE;
                 }
+            } else if ((flags & LEX_MOONBIT) && want==HL_FUNC && hlhas(s, end, "::")) {
+                cls  = HL_TYPE;  // fn Type::method
+                next = HL_FUNC;
             } else if (want != HL_PLAIN) {
                 cls = want;
             } else if (member) {
@@ -590,6 +617,7 @@ static void lexgeneric(Hl *x, HlLang *l)
         } else if (c==':' && hlat(s, i+1)==':') {
             x->i += 2;  // scope operator: keep prev for Class::method(
             value = 0;
+            next  = flags&LEX_MOONBIT ? want : next;
             continue;
         }
         // Keep prev through a pointer declarator, but not multiplication
@@ -1824,6 +1852,15 @@ static HlLang hllang(Str tag)
         l.flags    = LEX_REGEX | LEX_IDDOLLAR;
         l.keywords = HLWORDS(jskeywords);
         l.defs     = HLWORDS(jsdefs);
+
+    } else if (tag=="moonbit" || tag=="mbt") {
+        l.comment  = "//";
+        l.quotes   = "\"'";
+        l.flags    = LEX_CAMEL | LEX_MOONBIT;
+        l.keywords = HLWORDS(moonbitkeywords);
+        l.defs     = HLWORDS(moonbitdefs);
+        l.tdefs    = HLWORDS(moonbittdefs);
+        l.prefixes = HLWORDS(moonbitprefixes);
 
     } else if (tag == "go") {
         l.comment  = "//";

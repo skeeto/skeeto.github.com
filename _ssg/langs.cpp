@@ -106,6 +106,27 @@ static Str jskeywords[] = {
 
 static Str jsdefs[] = {"class", "function"};
 
+static Str moonbitkeywords[] = {
+    "and", "as", "async", "break", "catch", "const", "continue",
+    "declare", "defer", "derive", "else", "enum", "enumview", "extenum",
+    "extern", "false", "fn", "fnalias", "for", "guard", "if", "impl",
+    "import", "in", "is", "let", "letrec", "lexmatch", "lexscan",
+    "loop", "match", "mut", "nobreak", "nocancel", "noraise", "priv",
+    "proof_assert", "proof_let", "pub", "raise", "readonly", "return",
+    "struct", "suberror", "test", "throw", "trait", "traitalias",
+    "true", "try", "type", "typealias", "using", "where", "while",
+    "with",
+};
+
+static Str moonbitdefs[] = {"fn", "with"};
+
+static Str moonbittdefs[] = {
+    "enum", "struct", "suberror", "trait", "traitalias", "type",
+    "typealias",
+};
+
+static Str moonbitprefixes[] = {"b"};
+
 static Str gokeywords[] = {
     "break", "case", "chan", "const", "continue", "default", "defer",
     "else", "fallthrough", "false", "for", "func", "go", "goto", "if",

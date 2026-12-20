@@ -45,7 +45,7 @@ static Str hltags[] = {
     "aarch64", "att", "bash", "bat", "c", "c++", "cl", "clojure", "cpp", "diff",
     "dockerfile", "elisp", "glsl", "gnuplot", "go", "html", "ini", "java",
     "javascript", "js", "json", "julia", "lisp", "make", "makefile",
-    "matlab", "nasm", "obj", "octave", "pc", "perl", "php", "py", "python",
+    "matlab", "mbt", "moonbit", "nasm", "obj", "octave", "pc", "perl", "php", "py", "python",
     "qbasic", "ruby", "scheme", "sh", "sql", "strace", "udiff", "vim", "wat", "xml",
     "yaml", "lua",
 };
@@ -337,6 +337,32 @@ static void test_highlight(Test *t)
         {"dockerfile", DF, "RUN", "k"},
         {"dockerfile", DF, "ONBUILD", "k"},
 #undef DF
+#define MB "///|\n#deprecated\npub fn[T : Show] Point::show(self : Point[T]) -> String {\n" \
+           "  let s = b\"\\x61\"\n  let m = \"x=\\{self.x}\"\n  #|raw \\{x}\n  $|y=\\{y}\n" \
+           "  match o { Some(v) => 1L; None => 'c' } // done\n}\n" \
+           "impl Show for Point with output(self, w) { w.write_string(\"p\") }\nstruct Point {}"
+        {"moonbit", MB, "///|", "c"},
+        {"moonbit", MB, "#deprecated", "p"},
+        {"moonbit", MB, "pub", "k"},
+        {"moonbit", MB, "fn", "k"},
+        {"moonbit", MB, "Show", "t"},
+        {"moonbit", MB, "Point", "t"},
+        {"moonbit", MB, "show", "f"},
+        {"moonbit", MB, "String", "t"},
+        {"moonbit", MB, "b\"\\x61\"", "s"},
+        {"moonbit", MB, "\"x=\\{self.x}\"", "s"},
+        {"moonbit", MB, "#|raw \\{x}", "s"},
+        {"moonbit", MB, "$|y=\\{y}", "s"},
+        {"moonbit", MB, "match", "k"},
+        {"moonbit", MB, "Some", ""},
+        {"moonbit", MB, "1L", "m"},
+        {"moonbit", MB, "'c'", "s"},
+        {"moonbit", MB, "// done", "c"},
+        {"moonbit", MB, "output", "f"},
+        {"moonbit", MB, "write_string", ""},
+#undef MB
+        {"mbt", "fn main {\n  println(\"hi\")\n}", "main", "f"},
+        {"mbt", "let f = fn(x) { x + 1 }", "x", ""},
         {"dockerfile", "FROM x\n# escape=`", "# escape=`", "c"},
         {"dockerfile", "HEALTHCHECK --interval=5m CMD curl $U || exit 1", "CMD", "k"},
         {"dockerfile", "HEALTHCHECK --interval=5m CMD curl $U || exit 1", "exit", "k"},
