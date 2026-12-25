@@ -387,8 +387,9 @@ functions compile to state machines. The compiler counts on a good JIT in
 the host to untangle it. In an interpreted runtime like Swashm it's ~25x
 slower than native instead of the ~8x of C and C++.
 
-[TinyGo][] is generally a better fit for these cases. It produces much
-smaller and faster Wasm modules.
+[TinyGo][] is a better fit for these cases. It produces faster and much
+smaller and Wasm modules. Unlike the official toolchain, it also produces
+line and (partial) DWARF debug information.
 
 #### Again, but in MoonBit
 
@@ -445,7 +446,8 @@ pub fn tool(_ : Int32) -> Int32 {
 This works in both `wasm` (embedded GC) and `wasm-gc` (external GC) modes.
 There's enough I don't like about MoonBit's tooling that I can't imagine
 actually using it, but it was the easiest-to-try GC-using language I could
-find.
+find. At the time of this writing it produces no debug information aside
+from a source map.
 
 ### Again, but in Lua
 
@@ -583,7 +585,8 @@ To build:
 	$ clang --target=wasm32-wasip1 -mexec-model=reactor -o dice.wasm dice.c
 
 This could be generalized as a `require("prospero")` library with all
-Prospero functionality as a foundation for arbitrary Lua plugins.
+Prospero functionality as a foundation for arbitrary Lua plugins. Though
+of course no debug information at the Lua source level.
 
 
 ### Prospero can (and should) write its own plugins
@@ -597,6 +600,9 @@ drop the `.wasm` straight into `plugins/`, from which Prospero will live
 reload so you can try it out. I haven't yet decided whether plugins should
 have a source level debugger, mainly because I expect agents as the main
 plugin authors and they wouldn't use it.
+
+**Update**: Prospero now has a built-in source-level debugger for plugins
+that understands DWARF and displays variables.
 
 
 [MoonBit]: https://www.moonbitlang.com/
