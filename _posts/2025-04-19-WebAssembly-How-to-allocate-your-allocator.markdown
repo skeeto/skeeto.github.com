@@ -2,7 +2,7 @@
 title: 'WebAssembly: How to allocate your allocator'
 layout: post
 date: 2025-04-19T03:18:20Z
-tags: [c]
+tags: [c, wasm]
 uuid: dc2863e4-9601-4e42-bbd2-3cb4a5315d4d
 ---
 

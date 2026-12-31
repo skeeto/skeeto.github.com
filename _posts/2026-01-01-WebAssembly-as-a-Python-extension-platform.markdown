@@ -2,7 +2,7 @@
 title: WebAssembly as a Python extension platform
 layout: post
 date: 2026-01-01T21:21:19Z
-tags: [c]
+tags: [c, python, wasm]
 uuid: 91e7555d-950f-47c6-84b8-bee0070f61a9
 ---
 

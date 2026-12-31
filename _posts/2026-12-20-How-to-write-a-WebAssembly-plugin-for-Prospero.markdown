@@ -1,7 +1,7 @@
 ---
 title: How to write a WebAssembly plugin for Prospero
 date: 2026-12-20T22:12:12Z
-tags: [prospero, ai, c, cpp, lua, go]
+tags: [prospero, ai, c, cpp, lua, go, wasm]
 uuid: 885b4af0-52e4-8723-ad3b-99ee3beb09df
 ---
 

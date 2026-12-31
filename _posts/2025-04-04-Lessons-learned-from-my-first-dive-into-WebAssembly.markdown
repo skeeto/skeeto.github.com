@@ -2,7 +2,7 @@
 title: Lessons learned from my first dive into WebAssembly
 layout: post
 date: 2025-04-04T04:01:20Z
-tags: [c, tutorial]
+tags: [c, tutorial, wasm]
 uuid: 9881d125-2f2c-4fee-a959-222c9449399b
 ---
 
